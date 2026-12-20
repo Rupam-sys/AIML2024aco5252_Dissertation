@@ -22,6 +22,28 @@ and its required runtime. Embeddings are generated locally after download.
 Put `.txt`, `.md`, or text-based `.pdf` files in `data/documents/`. PDFs made
 from scanned images need OCR, which this first version does not perform.
 
+### Prepare the HotpotQA validation corpus
+
+The HotpotQA distractor validation Parquet file from the
+[official Hugging Face dataset](https://huggingface.co/datasets/hotpotqa/hotpot_qa)
+includes each question, its answer and supporting-fact labels, and its
+candidate Wikipedia paragraphs. HotpotQA is distributed under CC BY-SA 4.0;
+cite [the HotpotQA paper](https://aclanthology.org/D18-1259/) when reporting
+results.
+Install the project dependencies, then export the paragraphs as Markdown
+documents and the gold labels separately:
+
+```powershell
+python -m rag_baseline.prepare_hotpotqa
+```
+
+The searchable paragraphs are written as title-headed Markdown bundles under
+`data/documents/hotpotqa/` and can be ingested by the existing pipeline.
+Questions, answers, and supporting facts are written to
+`data/benchmarks/hotpotqa/validation_gold.jsonl` for evaluation; they are not
+included in the searchable documents. The export deduplicates identical
+title-and-paragraph pairs.
+
 ## 3. Run ingestion
 
 ```powershell

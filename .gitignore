@@ -223,3 +223,5 @@ __marimo__/
 data/chroma/
 data/documents/*
 !data/documents/.gitkeep
+data/raw/hotpotqa/
+data/benchmarks/hotpotqa/
