@@ -9,6 +9,8 @@ from typing import Any
 
 import pyarrow.parquet as parquet
 
+from .hotpotqa_corpus import document_id
+
 
 DEFAULT_PARQUET = Path("data/raw/hotpotqa/hotpotqa_distractor_validation.parquet")
 DEFAULT_DOCUMENTS = Path("data/documents/hotpotqa")
@@ -81,7 +83,8 @@ def export_dataset(
             sentences = context_by_title.get(title, [])
             evidence = sentences[sentence_id] if 0 <= sentence_id < len(sentences) else None
             supporting_facts.append(
-                {"title": title, "sentence_id": sentence_id, "evidence": evidence}
+                {"title": title, "document_id": document_id(title, sentences) if sentences else None,
+                 "sentence_id": sentence_id, "evidence": evidence}
             )
 
         labels.append(
@@ -94,9 +97,15 @@ def export_dataset(
         )
 
     documents_dir.mkdir(parents=True, exist_ok=True)
+    sorted_documents = sorted(documents)
+    with (documents_dir / "hotpotqa_corpus.jsonl").open("w", encoding="utf-8", newline="\n") as corpus:
+        for title, sentences in sorted_documents:
+            record = {"document_id": document_id(title, sentences), "title": title,
+                      "sentences": list(sentences)}
+            corpus.write(json.dumps(record, ensure_ascii=False) + "\n")
+
     for old_shard in documents_dir.glob("hotpotqa-validation-*.md"):
         old_shard.unlink()
-    sorted_documents = sorted(documents)
     for start in range(0, len(sorted_documents), DOCUMENTS_PER_FILE):
         shard_index = start // DOCUMENTS_PER_FILE + 1
         path = documents_dir / f"hotpotqa-validation-{shard_index:04d}.md"
@@ -128,7 +137,8 @@ def main() -> None:
 
     document_count, question_count = export_dataset(args.parquet, args.documents_dir, args.labels)
     shard_count = (document_count + DOCUMENTS_PER_FILE - 1) // DOCUMENTS_PER_FILE
-    print(f"Exported {document_count} deduplicated paragraphs in {shard_count} Markdown files to {args.documents_dir}")
+    print(f"Exported {document_count} deduplicated paragraphs to {args.documents_dir / 'hotpotqa_corpus.jsonl'}")
+    print(f"Exported {shard_count} Markdown bundles for reading")
     print(f"Exported {question_count} question labels to {args.labels}")
 
 

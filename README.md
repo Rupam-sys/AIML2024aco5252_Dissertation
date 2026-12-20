@@ -30,19 +30,39 @@ includes each question, its answer and supporting-fact labels, and its
 candidate Wikipedia paragraphs. HotpotQA is distributed under CC BY-SA 4.0;
 cite [the HotpotQA paper](https://aclanthology.org/D18-1259/) when reporting
 results.
-Install the project dependencies, then export the paragraphs as Markdown
-documents and the gold labels separately:
+Install the project dependencies, then export the structured paragraphs and
+gold labels separately.
 
 ```powershell
 python -m rag_baseline.prepare_hotpotqa
 ```
 
-The searchable paragraphs are written as title-headed Markdown bundles under
-`data/documents/hotpotqa/` and can be ingested by the existing pipeline.
+The searchable paragraphs are written to
+`data/documents/hotpotqa/hotpotqa_corpus.jsonl`, one paragraph per record.
+Each record contains the Wikipedia title, original ordered sentences and a
+stable document ID derived from the title and sentences. Markdown bundles are
+also exported for reading and are skipped during ingestion.
 Questions, answers, and supporting facts are written to
-`data/benchmarks/hotpotqa/validation_gold.jsonl` for evaluation; they are not
+`data/benchmarks/hotpotqa/validation_gold.jsonl` for evaluation. They are not
 included in the searchable documents. The export deduplicates identical
 title-and-paragraph pairs.
+
+HotpotQA chunks stay within a single paragraph. Chroma metadata includes
+`article_title`, `document_id` and `sentence_ids`, with the original zero-based
+sentence indices encoded as a JSON string. Supporting facts in the gold file
+carry the same document ID and a `sentence_id`. Match the document ID and
+sentence index to measure evidence retrieval. A sentence split across word
+windows can appear in more than one chunk. Re-run preparation to update older
+exports before ingesting. A separate Chroma directory keeps benchmark runs
+isolated from other documents.
+
+The validation export contains one supporting-fact sentence index outside its
+paragraph's bounds. Its `evidence` is `null`. Exclude that annotation from
+sentence-level scoring and report the exclusion when evaluating.
+
+```powershell
+python -m rag_baseline.ingest --source-dir data/documents/hotpotqa --persist-dir data/chroma_hotpotqa --verbose
+```
 
 ## 3. Run ingestion
 

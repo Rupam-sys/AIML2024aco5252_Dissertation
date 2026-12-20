@@ -13,7 +13,7 @@ from .retrieval import SearchHit, retrieve_dense, retrieve_hybrid
 
 
 def _source_label(hit: SearchHit) -> str:
-    source = str(hit.metadata.get("source", "unknown source"))
+    source = str(hit.metadata.get("article_title") or hit.metadata.get("source", "unknown source"))
     page = hit.metadata.get("page")
     return f"{source}, page {page}" if page is not None else source
 

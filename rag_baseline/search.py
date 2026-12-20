@@ -12,7 +12,7 @@ from .retrieval import SearchHit, retrieve_dense, retrieve_hybrid
 
 
 def _format_location(hit: SearchHit) -> str:
-    location = str(hit.metadata.get("source", "unknown source"))
+    location = str(hit.metadata.get("article_title") or hit.metadata.get("source", "unknown source"))
     if "page" in hit.metadata:
         location += f" (PDF page {hit.metadata['page']})"
     return location
