@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "input": [
+      "output/evaluation/crag_local_v1_snapshot114.jsonl"
+    ],
+    "model": "llama3.2:3b",
+    "ollama_url": "http://localhost:11434",
+    "offset": 10,
+    "limit": 90,
+    "embedding": "Chroma ONNX all-MiniLM-L6-v2",
+    "ragas": "0.3.9",
+    "metric_timeout_seconds": 300
+  },
+  "systems": {
+    "crag_local_v1": {
+      "questions_recorded": 90,
+      "metrics": {
+        "faithfulness": {
+          "mean": 0.45285714285714285,
+          "scored": 70,
+          "unscored": 20
+        },
+        "answer_relevancy": {
+          "mean": 0.2384615419979809,
+          "scored": 71,
+          "unscored": 19
+        },
+        "context_precision": {
+          "mean": 0.723004694778756,
+          "scored": 71,
+          "unscored": 19
+        },
+        "context_recall": {
+          "mean": 0.6383928571428571,
+          "scored": 64,
+          "unscored": 26
+        }
+      },
+      "questions_with_errors": 27
+    }
+  },
+  "questions_recorded": 90
+}

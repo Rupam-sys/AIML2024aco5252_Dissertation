@@ -1,0 +1,10 @@
+{
+  "mode": "dense",
+  "top_k": 5,
+  "crag": {
+    "enabled": true,
+    "low": 0.3,
+    "high": 0.7,
+    "wikipedia": true
+  }
+}

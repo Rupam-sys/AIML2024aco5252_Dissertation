@@ -1,0 +1,20 @@
+{
+  "system_name": "crag_local_smoke",
+  "adapter": "rag_evaluation.adapters:crag_ollama",
+  "config": {},
+  "labels": "data/benchmarks/hotpotqa/validation_gold.jsonl",
+  "offset": 0,
+  "limit": 1,
+  "questions_recorded": 1,
+  "successful": 1,
+  "errors": 0,
+  "excluded_supporting_facts": 0,
+  "mean_exact_match": 1.0,
+  "mean_f1": 1.0,
+  "mean_supporting_fact_recall": 0.5,
+  "mean_generation_seconds": 2.3708405408542603,
+  "mean_retrieval_seconds": 16.80784016707912,
+  "mean_prompt_tokens": 555.0,
+  "mean_completion_tokens": 22.0,
+  "mean_total_tokens": 577.0
+}

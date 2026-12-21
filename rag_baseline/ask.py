@@ -49,10 +49,21 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--candidate-k", type=int, default=20)
     parser.add_argument("--rrf-k", type=int, default=60)
-    parser.add_argument("--mode", choices=("dense", "hybrid"), default="hybrid")
+    parser.add_argument("--mode", choices=("dense", "hybrid"), default=None)
+    parser.add_argument("--crag", choices=("off", "auto"), default="off",
+                        help="Enable adaptive corrective retrieval")
+    parser.add_argument("--crag-wikipedia", action="store_true",
+                        help="Allow external Wikipedia search on weak retrieval")
+    parser.add_argument("--crag-low", type=float, default=0.3)
+    parser.add_argument("--crag-high", type=float, default=0.7)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--ollama-url", default=DEFAULT_BASE_URL)
     args = parser.parse_args()
+    if args.crag_wikipedia and args.crag == "off":
+        parser.error("--crag-wikipedia requires --crag auto")
+    if not 0 <= args.crag_low < args.crag_high <= 1 or args.top_k < 1:
+        parser.error("Require 0 <= --crag-low < --crag-high <= 1 and positive --top-k")
+    mode = args.mode or ("dense" if args.crag == "auto" else "hybrid")
 
     client = chromadb.PersistentClient(path=str(args.persist_dir))
     try:
@@ -63,7 +74,7 @@ def main() -> None:
             "Run the ingestion pipeline first."
         ) from error
 
-    if args.mode == "hybrid":
+    if mode == "hybrid":
         hits = retrieve_hybrid(
             collection,
             args.query,
@@ -73,6 +84,15 @@ def main() -> None:
         )
     else:
         hits = retrieve_dense(collection, args.query, top_k=args.top_k)
+
+    if args.crag == "auto":
+        from rag_corrective.integration import correct
+        hits, trace, _ = correct(collection, args.query, hits, {
+            "model": args.model, "ollama_url": args.ollama_url, "top_k": args.top_k,
+            "low": args.crag_low, "high": args.crag_high, "wikipedia": args.crag_wikipedia})
+        print(f"CRAG route: {trace['route']}")
+        if trace["errors"]:
+            print("CRAG warnings:", "; ".join(trace["errors"]))
 
     if not hits:
         print("No matching evidence found; no answer was generated.")

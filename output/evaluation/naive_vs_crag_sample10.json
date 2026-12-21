@@ -1,0 +1,89 @@
+{
+  "systems": [
+    "crag_local_v1",
+    "dense_v1"
+  ],
+  "coverage": {
+    "crag_local_v1": {
+      "successful": 10,
+      "failed": 0
+    },
+    "dense_v1": {
+      "successful": 10,
+      "failed": 0
+    }
+  },
+  "common_successful_questions": 10,
+  "metrics": {
+    "exact_match": {
+      "questions": 10,
+      "means": {
+        "crag_local_v1": 0.4,
+        "dense_v1": 0.3
+      }
+    },
+    "f1": {
+      "questions": 10,
+      "means": {
+        "crag_local_v1": 0.4,
+        "dense_v1": 0.4015873015873016
+      }
+    },
+    "supporting_fact_recall": {
+      "questions": 10,
+      "means": {
+        "crag_local_v1": 0.26666666666666666,
+        "dense_v1": 0.38333333333333336
+      }
+    },
+    "generation_seconds": {
+      "questions": 10,
+      "means": {
+        "crag_local_v1": 11.470161624625325,
+        "dense_v1": 1.4445307916030288
+      }
+    },
+    "retrieval_seconds": {
+      "questions": 10,
+      "means": {
+        "crag_local_v1": 19.458818904100916,
+        "dense_v1": 0.4824147542240098
+      }
+    },
+    "total_tokens": {
+      "questions": 10,
+      "means": {
+        "crag_local_v1": 1314.7,
+        "dense_v1": 688.1
+      }
+    },
+    "ragas_faithfulness": {
+      "questions": 9,
+      "means": {
+        "crag_local_v1": 0.35,
+        "dense_v1": 0.40555555555555556
+      }
+    },
+    "ragas_answer_relevancy": {
+      "questions": 9,
+      "means": {
+        "crag_local_v1": 0.13293703657574485,
+        "dense_v1": 0.26503396828585846
+      }
+    },
+    "ragas_context_precision": {
+      "questions": 9,
+      "means": {
+        "crag_local_v1": 0.6666666666,
+        "dense_v1": 0.5782407407074421
+      }
+    },
+    "ragas_context_recall": {
+      "questions": 6,
+      "means": {
+        "crag_local_v1": 0.6527777777777778,
+        "dense_v1": 0.5833333333333334
+      }
+    }
+  }
+}

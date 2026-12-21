@@ -1,0 +1,29 @@
+{
+  "system_name": "crag_local_v1",
+  "adapter": "rag_evaluation.adapters:crag_ollama",
+  "config": {
+    "mode": "dense",
+    "top_k": 5,
+    "crag": {
+      "enabled": true,
+      "low": 0.3,
+      "high": 0.7,
+      "wikipedia": false
+    }
+  },
+  "labels": "data/benchmarks/hotpotqa/validation_gold.jsonl",
+  "offset": 0,
+  "limit": 0,
+  "questions_recorded": 13,
+  "successful": 11,
+  "errors": 2,
+  "excluded_supporting_facts": 0,
+  "mean_exact_match": 0.36363636363636365,
+  "mean_f1": 0.4,
+  "mean_supporting_fact_recall": 0.2727272727272727,
+  "mean_generation_seconds": 10.878624734489925,
+  "mean_retrieval_seconds": 18.756469602188602,
+  "mean_prompt_tokens": 1217.5454545454545,
+  "mean_completion_tokens": 41.81818181818182,
+  "mean_total_tokens": 1259.3636363636363
+}

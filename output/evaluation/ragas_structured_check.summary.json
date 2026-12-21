@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "input": [
+      "output/evaluation/baseline_100.jsonl"
+    ],
+    "model": "llama3.2:3b",
+    "ollama_url": "http://localhost:11434",
+    "offset": 0,
+    "limit": 2,
+    "embedding": "Chroma ONNX all-MiniLM-L6-v2",
+    "ragas": "0.3.9",
+    "metric_timeout_seconds": 90
+  },
+  "questions_recorded": 2,
+  "metrics": {
+    "faithfulness": {
+      "mean": 0.125,
+      "scored": 2,
+      "unscored": 0
+    },
+    "answer_relevancy": {
+      "mean": 0.04096689564402726,
+      "scored": 2,
+      "unscored": 0
+    },
+    "context_precision": {
+      "mean": 0.22499999998875,
+      "scored": 2,
+      "unscored": 0
+    },
+    "context_recall": {
+      "mean": 0.0,
+      "scored": 1,
+      "unscored": 1
+    }
+  },
+  "questions_with_errors": 1
+}

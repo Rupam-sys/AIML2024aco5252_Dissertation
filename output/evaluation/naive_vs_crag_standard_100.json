@@ -1,0 +1,61 @@
+{
+  "systems": [
+    "crag_local_v1",
+    "dense_v1"
+  ],
+  "coverage": {
+    "crag_local_v1": {
+      "successful": 100,
+      "failed": 0
+    },
+    "dense_v1": {
+      "successful": 100,
+      "failed": 0
+    }
+  },
+  "common_successful_questions": 100,
+  "metrics": {
+    "exact_match": {
+      "questions": 100,
+      "means": {
+        "crag_local_v1": 0.26,
+        "dense_v1": 0.22
+      }
+    },
+    "f1": {
+      "questions": 100,
+      "means": {
+        "crag_local_v1": 0.3256716616716616,
+        "dense_v1": 0.296026196026196
+      }
+    },
+    "supporting_fact_recall": {
+      "questions": 100,
+      "means": {
+        "crag_local_v1": 0.3116666666666667,
+        "dense_v1": 0.6108333333333333
+      }
+    },
+    "generation_seconds": {
+      "questions": 100,
+      "means": {
+        "crag_local_v1": 4.958662943283562,
+        "dense_v1": 2.156256928720977
+      }
+    },
+    "retrieval_seconds": {
+      "questions": 100,
+      "means": {
+        "crag_local_v1": 16.823393231602385,
+        "dense_v1": 0.5566527233738452
+      }
+    },
+    "total_tokens": {
+      "questions": 100,
+      "means": {
+        "crag_local_v1": 1186.08,
+        "dense_v1": 663.27
+      }
+    }
+  }
+}

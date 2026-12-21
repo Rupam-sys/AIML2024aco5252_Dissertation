@@ -112,10 +112,13 @@ def retrieve_hybrid(
     candidate_k = min(max(candidate_k, top_k), count)
 
     dense_hits = retrieve_dense(collection, query, top_k=candidate_k)
-    corpus = collection.get(include=["documents", "metadatas"])
-    corpus_ids = corpus["ids"]
-    corpus_documents = corpus["documents"] or []
-    corpus_metadatas = corpus["metadatas"] or []
+    # Bound each read to avoid SQLite's parameter limit on larger collections.
+    corpus_ids, corpus_documents, corpus_metadatas = [], [], []
+    for offset in range(0, count, 500):
+        batch = collection.get(limit=500, offset=offset, include=["documents", "metadatas"])
+        corpus_ids.extend(batch["ids"])
+        corpus_documents.extend(batch["documents"] or [])
+        corpus_metadatas.extend(batch["metadatas"] or [])
     scores = _bm25_scores(query, corpus_documents)
 
     lexical_order = sorted(

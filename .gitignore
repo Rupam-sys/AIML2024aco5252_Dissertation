@@ -153,6 +153,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-ragas/
 env/
 venv/
 ENV/
@@ -225,3 +226,6 @@ data/documents/*
 !data/documents/.gitkeep
 data/raw/hotpotqa/
 data/benchmarks/hotpotqa/
+
+# Locally generated HotpotQA vector index
+data/chroma_hotpotqa/

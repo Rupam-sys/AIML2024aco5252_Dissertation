@@ -1,0 +1,29 @@
+{
+  "settings": {
+    "labels": "data/benchmarks/hotpotqa/validation_gold.jsonl",
+    "persist_dir": "data/chroma_hotpotqa",
+    "output": "output/evaluation/baseline_remaining.jsonl",
+    "limit": 7305,
+    "offset": 100,
+    "mode": "dense",
+    "top_k": 5,
+    "candidate_k": 20,
+    "model": "llama3.2:3b",
+    "ollama_url": "http://localhost:11434",
+    "timeout": 120,
+    "continue_on_error": false
+  },
+  "collection_count": 72052,
+  "questions_recorded": 152,
+  "successful": 151,
+  "errors": 1,
+  "mean_exact_match": 0.13245033112582782,
+  "mean_f1": 0.208067453762818,
+  "mean_supporting_fact_recall": 0.5870614035087719,
+  "mean_generation_seconds": 5.651730641158984,
+  "mean_retrieval_seconds": 1.0239890290479372,
+  "mean_prompt_tokens": 707.7682119205298,
+  "mean_completion_tokens": 5.920529801324503,
+  "mean_total_tokens": 713.6887417218543,
+  "excluded_supporting_facts": 0
+}

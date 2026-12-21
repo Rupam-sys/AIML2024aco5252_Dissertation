@@ -1,0 +1,61 @@
+{
+  "systems": [
+    "crag_local_v1",
+    "dense_v1"
+  ],
+  "coverage": {
+    "crag_local_v1": {
+      "successful": 11,
+      "failed": 0
+    },
+    "dense_v1": {
+      "successful": 100,
+      "failed": 0
+    }
+  },
+  "common_successful_questions": 11,
+  "metrics": {
+    "exact_match": {
+      "questions": 11,
+      "means": {
+        "crag_local_v1": 0.36363636363636365,
+        "dense_v1": 0.2727272727272727
+      }
+    },
+    "f1": {
+      "questions": 11,
+      "means": {
+        "crag_local_v1": 0.4,
+        "dense_v1": 0.4014430014430015
+      }
+    },
+    "supporting_fact_recall": {
+      "questions": 11,
+      "means": {
+        "crag_local_v1": 0.2727272727272727,
+        "dense_v1": 0.4393939393939394
+      }
+    },
+    "generation_seconds": {
+      "questions": 11,
+      "means": {
+        "crag_local_v1": 10.878624734489925,
+        "dense_v1": 1.4885682916395704
+      }
+    },
+    "retrieval_seconds": {
+      "questions": 11,
+      "means": {
+        "crag_local_v1": 18.756469602188602,
+        "dense_v1": 0.49056393185376446
+      }
+    },
+    "total_tokens": {
+      "questions": 11,
+      "means": {
+        "crag_local_v1": 1259.3636363636363,
+        "dense_v1": 679.2727272727273
+      }
+    }
+  }
+}

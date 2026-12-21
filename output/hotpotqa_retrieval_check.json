@@ -1,0 +1,549 @@
+{
+  "collection_count": 72052,
+  "mode": "dense",
+  "top_k": 5,
+  "selection": "first three validation records",
+  "results": [
+    {
+      "question_id": "5a8b57f25542995d1e6f1371",
+      "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+      "gold_answer": "yes",
+      "gold_facts": [
+        {
+          "title": "Scott Derrickson",
+          "document_id": "346e752a52d917f02a498fc177b2b3a33807bd1be77eb13035ae50c5f0d4153d",
+          "sentence_id": 0,
+          "evidence": "Scott Derrickson (born July 16, 1966) is an American director, screenwriter and producer."
+        },
+        {
+          "title": "Ed Wood",
+          "document_id": "4e62c2d45e3335a4e7c6199fb732c64a275eeb892f87b9dea2ecb746e972864d",
+          "sentence_id": 0,
+          "evidence": "Edward Davis Wood Jr. (October 10, 1924 – December 10, 1978) was an American filmmaker, actor, writer, producer, and director."
+        }
+      ],
+      "matched_facts": 1,
+      "total_facts": 2,
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Ed Wood",
+          "document_id": "4e62c2d45e3335a4e7c6199fb732c64a275eeb892f87b9dea2ecb746e972864d",
+          "sentence_ids": [
+            0
+          ],
+          "cosine_distance": 0.4586636424064636,
+          "matched_sentence_ids": [
+            0
+          ],
+          "text": "Ed Wood\nEdward Davis Wood Jr. (October 10, 1924 – December 10, 1978) was an American filmmaker, actor, writer, producer, and director."
+        },
+        {
+          "rank": 2,
+          "title": "Vernon Crawford &quot;Jack&quot; Cooke",
+          "document_id": "9ce41e22a2c5b122de2d9216ed4639ad01e4d294e43a1c421e251ee4ec1825ed",
+          "sentence_ids": [
+            0,
+            1
+          ],
+          "cosine_distance": 0.5318706035614014,
+          "matched_sentence_ids": [],
+          "text": "Vernon Crawford &quot;Jack&quot; Cooke\nVernon Crawford (Jack) Cooke (December 6, 1936 – December 1, 2009) was a bluegrass music vocalist and instrumentalist, known for playing the guitar and bass with artists such as Bill Monroe and Ralph Stanley and the Clinch Mountain Boys. He was one of nine siblings (four brothers and four sisters) and was a native of Norton, Virginia."
+        },
+        {
+          "rank": 3,
+          "title": "Ed Wood (film)",
+          "document_id": "de6094519d03baabd8a44fa1e13435a1785607342b0dc6da98acc8792577d0ff",
+          "sentence_ids": [
+            0,
+            1,
+            2
+          ],
+          "cosine_distance": 0.5444628596305847,
+          "matched_sentence_ids": [],
+          "text": "Ed Wood (film)\nEd Wood is a 1994 American biographical period comedy-drama film directed and produced by Tim Burton, and starring Johnny Depp as cult filmmaker Ed Wood. The film concerns the period in Wood's life when he made his best-known films as well as his relationship with actor Bela Lugosi, played by Martin Landau. Sarah Jessica Parker, Patricia Arquette, Jeffrey Jones, Lisa Marie, and Bill Murray are among the supporting cast."
+        },
+        {
+          "rank": 4,
+          "title": "Chris Wood (footballer, born 1991)",
+          "document_id": "5591a2dcd5724d0949c5b6bb48a83eecee3bca1f9874b5a1d115654f33fb55eb",
+          "sentence_ids": [
+            0
+          ],
+          "cosine_distance": 0.5488368272781372,
+          "matched_sentence_ids": [],
+          "text": "Chris Wood (footballer, born 1991)\nChristopher Grant Wood (born 7 December 1991) is a New Zealand professional footballer who plays as a striker for English Premier League club Burnley and the New Zealand national team, of which he is vice captain."
+        },
+        {
+          "rank": 5,
+          "title": "Tyler Posey",
+          "document_id": "a2bf67a26f31e4adffed86dfe0b16d70498b6343e0b9e034d9acf31e0f2781cf",
+          "sentence_ids": [
+            0
+          ],
+          "cosine_distance": 0.5816366672515869,
+          "matched_sentence_ids": [],
+          "text": "Tyler Posey\nTyler Garcia Posey (October 18, 1991) is an American actor and musician, best known for his role as Scott McCall on the MTV television series \"Teen Wolf\" (2011–2017)."
+        }
+      ],
+      "top_20_matches": [
+        {
+          "rank": 1,
+          "title": "Ed Wood",
+          "sentence_id": 0
+        }
+      ],
+      "hybrid_top_5": {
+        "matched_facts": 2,
+        "total_facts": 2,
+        "hits": [
+          {
+            "rank": 1,
+            "title": "Ed Wood",
+            "document_id": "4e62c2d45e3335a4e7c6199fb732c64a275eeb892f87b9dea2ecb746e972864d",
+            "sentence_ids": [
+              0
+            ],
+            "matched_sentence_ids": [
+              0
+            ],
+            "text": "Ed Wood\nEdward Davis Wood Jr. (October 10, 1924 – December 10, 1978) was an American filmmaker, actor, writer, producer, and director.",
+            "dense_rank": 1,
+            "lexical_rank": 4
+          },
+          {
+            "rank": 2,
+            "title": "Ed Wood (film)",
+            "document_id": "de6094519d03baabd8a44fa1e13435a1785607342b0dc6da98acc8792577d0ff",
+            "sentence_ids": [
+              0,
+              1,
+              2
+            ],
+            "matched_sentence_ids": [],
+            "text": "Ed Wood (film)\nEd Wood is a 1994 American biographical period comedy-drama film directed and produced by Tim Burton, and starring Johnny Depp as cult filmmaker Ed Wood. The film concerns the period in Wood's life when he made his best-known films as well as his relationship with actor Bela Lugosi, played by Martin Landau. Sarah Jessica Parker, Patricia Arquette, Jeffrey Jones, Lisa Marie, and Bill Murray are among the supporting cast.",
+            "dense_rank": 3,
+            "lexical_rank": 3
+          },
+          {
+            "rank": 3,
+            "title": "Scott Derrickson",
+            "document_id": "346e752a52d917f02a498fc177b2b3a33807bd1be77eb13035ae50c5f0d4153d",
+            "sentence_ids": [
+              0,
+              1,
+              2
+            ],
+            "matched_sentence_ids": [
+              0
+            ],
+            "text": "Scott Derrickson\nScott Derrickson (born July 16, 1966) is an American director, screenwriter and producer. He lives in Los Angeles, California. He is best known for directing horror films such as \"Sinister\", \"The Exorcism of Emily Rose\", and \"Deliver Us From Evil\", as well as the 2016 Marvel Cinematic Universe installment, \"Doctor Strange.\"",
+            "dense_rank": null,
+            "lexical_rank": 1
+          },
+          {
+            "rank": 4,
+            "title": "Sinister (film)",
+            "document_id": "6f8a901a876c9b22ec8054bef80dc1c3e3c6e5c1859f3c7e19c87b63e373709c",
+            "sentence_ids": [
+              0,
+              1
+            ],
+            "matched_sentence_ids": [],
+            "text": "Sinister (film)\nSinister is a 2012 supernatural horror film directed by Scott Derrickson and written by Derrickson and C. Robert Cargill. It stars Ethan Hawke as fictional true-crime writer Ellison Oswalt who discovers a box of home movies in his attic that puts his family in danger.",
+            "dense_rank": null,
+            "lexical_rank": 2
+          },
+          {
+            "rank": 5,
+            "title": "Vernon Crawford &quot;Jack&quot; Cooke",
+            "document_id": "9ce41e22a2c5b122de2d9216ed4639ad01e4d294e43a1c421e251ee4ec1825ed",
+            "sentence_ids": [
+              0,
+              1
+            ],
+            "matched_sentence_ids": [],
+            "text": "Vernon Crawford &quot;Jack&quot; Cooke\nVernon Crawford (Jack) Cooke (December 6, 1936 – December 1, 2009) was a bluegrass music vocalist and instrumentalist, known for playing the guitar and bass with artists such as Bill Monroe and Ralph Stanley and the Clinch Mountain Boys. He was one of nine siblings (four brothers and four sisters) and was a native of Norton, Virginia.",
+            "dense_rank": 2,
+            "lexical_rank": null
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "5a8c7595554299585d9e36b6",
+      "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+      "gold_answer": "Chief of Protocol",
+      "gold_facts": [
+        {
+          "title": "Kiss and Tell (1945 film)",
+          "document_id": "320336e3eaaed6ea9ec47669dc318c51d1b2bfb1defb1e54148f6626287c7b80",
+          "sentence_id": 0,
+          "evidence": "Kiss and Tell is a 1945 American comedy film starring then 17-year-old Shirley Temple as Corliss Archer."
+        },
+        {
+          "title": "Shirley Temple",
+          "document_id": "1a84992d0e1bd108aeaf2d7df1b08fa417f4836192fa9d875db06be27c537811",
+          "sentence_id": 0,
+          "evidence": "Shirley Temple Black (April 23, 1928 – February 10, 2014) was an American actress, singer, dancer, businesswoman, and diplomat who was Hollywood's number one box-office draw as a child actress from 1935 to 1938."
+        },
+        {
+          "title": "Shirley Temple",
+          "document_id": "1a84992d0e1bd108aeaf2d7df1b08fa417f4836192fa9d875db06be27c537811",
+          "sentence_id": 1,
+          "evidence": " As an adult, she was named United States ambassador to Ghana and to Czechoslovakia and also served as Chief of Protocol of the United States."
+        }
+      ],
+      "matched_facts": 1,
+      "total_facts": 3,
+      "hits": [
+        {
+          "rank": 1,
+          "title": "Kiss and Tell (1945 film)",
+          "document_id": "320336e3eaaed6ea9ec47669dc318c51d1b2bfb1defb1e54148f6626287c7b80",
+          "sentence_ids": [
+            0,
+            1,
+            2
+          ],
+          "cosine_distance": 0.32901954650878906,
+          "matched_sentence_ids": [
+            0
+          ],
+          "text": "Kiss and Tell (1945 film)\nKiss and Tell is a 1945 American comedy film starring then 17-year-old Shirley Temple as Corliss Archer. In the film, two teenage girls cause their respective parents much concern when they start to become interested in boys. The parents' bickering about which girl is the worse influence causes more problems than it solves."
+        },
+        {
+          "rank": 2,
+          "title": "A Kiss for Corliss",
+          "document_id": "c850cc9849d08cf16b5259c1c4f39cc2a66a3e3d6eed15661838c871c3a49d28",
+          "sentence_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cosine_distance": 0.43078309297561646,
+          "matched_sentence_ids": [],
+          "text": "A Kiss for Corliss\nA Kiss for Corliss is a 1949 American comedy film directed by Richard Wallace and written by Howard Dimsdale. It stars Shirley Temple in her final starring role as well as her final film appearance. It is a sequel to the 1945 film \"Kiss and Tell\". \"A Kiss for Corliss\" was retitled \"Almost a Bride\" before release and this title appears in the title sequence. The film was released on November 25, 1949, by United Artists."
+        },
+        {
+          "rank": 3,
+          "title": "Meet Corliss Archer (TV series)",
+          "document_id": "f757f1eb791c19589a365c6d818f3324bf942d8a7740125e812e332236878f3f",
+          "sentence_ids": [
+            0,
+            1
+          ],
+          "cosine_distance": 0.49249953031539917,
+          "matched_sentence_ids": [],
+          "text": "Meet Corliss Archer (TV series)\nMeet Corliss Archer is an American television sitcom that aired on CBS (July 13, 1951 - August 10, 1951) and in syndication via the Ziv Company from April to December 1954. The program was an adaptation of the radio series of the same name, which was based on a series of short stories by F. Hugh Herbert."
+        },
+        {
+          "rank": 4,
+          "title": "List of Archer episodes",
+          "document_id": "a3324f3c1be8390e20334f9e03b705436ce0bc04ba3edb06b56ee027e32309ba",
+          "sentence_ids": [
+            0,
+            1
+          ],
+          "cosine_distance": 0.5459436178207397,
+          "matched_sentence_ids": [],
+          "text": "List of Archer episodes\n\"Archer\" is an American animated comedy series created by Adam Reed for the FX network. The first four seasons are set at the International Secret Intelligence Service (ISIS) and surround suave master spy Sterling Archer as he deals with global espionage; a domineering, late middle-aged mother/boss, Malory Archer; his ex-girlfriend, Agent Lana Kane; ISIS accountant Cyril Figgis; and a less-than-masculine code name—\"Duchess\"."
+        },
+        {
+          "rank": 5,
+          "title": "Jessica Walter",
+          "document_id": "8c2769bcc34d8522395ec4431d7810bec93a2b6187093c0dd82b92acde7d440f",
+          "sentence_ids": [
+            0,
+            1,
+            2
+          ],
+          "cosine_distance": 0.547774076461792,
+          "matched_sentence_ids": [],
+          "text": "Jessica Walter\nJessica Walter (born January 31, 1941) is an American actress. She is known for appearing in the films \"Play Misty for Me\" and \"Grand Prix\", her role as Lucille Bluth on the sitcom \"Arrested Development\", and providing the voice of Malory Archer in the FX animated series \"Archer\". Jessica Walter also studied acting at The Neighborhood Playhouse School of the Theatre in New York City."
+        }
+      ],
+      "top_20_matches": [
+        {
+          "rank": 1,
+          "title": "Kiss and Tell (1945 film)",
+          "sentence_id": 0
+        }
+      ],
+      "hybrid_top_5": {
+        "matched_facts": 1,
+        "total_facts": 3,
+        "hits": [
+          {
+            "rank": 1,
+            "title": "Kiss and Tell (1945 film)",
+            "document_id": "320336e3eaaed6ea9ec47669dc318c51d1b2bfb1defb1e54148f6626287c7b80",
+            "sentence_ids": [
+              0,
+              1,
+              2
+            ],
+            "matched_sentence_ids": [
+              0
+            ],
+            "text": "Kiss and Tell (1945 film)\nKiss and Tell is a 1945 American comedy film starring then 17-year-old Shirley Temple as Corliss Archer. In the film, two teenage girls cause their respective parents much concern when they start to become interested in boys. The parents' bickering about which girl is the worse influence causes more problems than it solves.",
+            "dense_rank": 1,
+            "lexical_rank": 1
+          },
+          {
+            "rank": 2,
+            "title": "A Kiss for Corliss",
+            "document_id": "c850cc9849d08cf16b5259c1c4f39cc2a66a3e3d6eed15661838c871c3a49d28",
+            "sentence_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "matched_sentence_ids": [],
+            "text": "A Kiss for Corliss\nA Kiss for Corliss is a 1949 American comedy film directed by Richard Wallace and written by Howard Dimsdale. It stars Shirley Temple in her final starring role as well as her final film appearance. It is a sequel to the 1945 film \"Kiss and Tell\". \"A Kiss for Corliss\" was retitled \"Almost a Bride\" before release and this title appears in the title sequence. The film was released on November 25, 1949, by United Artists.",
+            "dense_rank": 2,
+            "lexical_rank": 2
+          },
+          {
+            "rank": 3,
+            "title": "Meet Corliss Archer (TV series)",
+            "document_id": "f757f1eb791c19589a365c6d818f3324bf942d8a7740125e812e332236878f3f",
+            "sentence_ids": [
+              0,
+              1
+            ],
+            "matched_sentence_ids": [],
+            "text": "Meet Corliss Archer (TV series)\nMeet Corliss Archer is an American television sitcom that aired on CBS (July 13, 1951 - August 10, 1951) and in syndication via the Ziv Company from April to December 1954. The program was an adaptation of the radio series of the same name, which was based on a series of short stories by F. Hugh Herbert.",
+            "dense_rank": 3,
+            "lexical_rank": 3
+          },
+          {
+            "rank": 4,
+            "title": "Meet Corliss Archer",
+            "document_id": "ad98c24f17946f9460ef213d0f4eb0021f0b4b5c59d3dd3c017dad0102a8a5ee",
+            "sentence_ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matched_sentence_ids": [],
+            "text": "Meet Corliss Archer\nMeet Corliss Archer, a program from radio's Golden Age, ran from January 7, 1943 to September 30, 1956. Although it was CBS's answer to NBC's popular \"A Date with Judy\", it was also broadcast by NBC in 1948 as a summer replacement for \"The Bob Hope Show\". From October 3, 1952 to June 26, 1953, it aired on ABC, finally returning to CBS. Despite the program's long run, fewer than 24 episodes are known to exist.",
+            "dense_rank": null,
+            "lexical_rank": 4
+          },
+          {
+            "rank": 5,
+            "title": "List of Archer episodes",
+            "document_id": "a3324f3c1be8390e20334f9e03b705436ce0bc04ba3edb06b56ee027e32309ba",
+            "sentence_ids": [
+              0,
+              1
+            ],
+            "matched_sentence_ids": [],
+            "text": "List of Archer episodes\n\"Archer\" is an American animated comedy series created by Adam Reed for the FX network. The first four seasons are set at the International Secret Intelligence Service (ISIS) and surround suave master spy Sterling Archer as he deals with global espionage; a domineering, late middle-aged mother/boss, Malory Archer; his ex-girlfriend, Agent Lana Kane; ISIS accountant Cyril Figgis; and a less-than-masculine code name—\"Duchess\".",
+            "dense_rank": 4,
+            "lexical_rank": null
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "5a85ea095542994775f606a8",
+      "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+      "gold_answer": "Animorphs",
+      "gold_facts": [
+        {
+          "title": "The Hork-Bajir Chronicles",
+          "document_id": "1729e36fd7d08cf600450b4ff4f1637a215471ed7d3030e83ac251a01110730a",
+          "sentence_id": 0,
+          "evidence": "The Hork-Bajir Chronicles is the second companion book to the \"Animorphs\" series, written by K. A. Applegate."
+        },
+        {
+          "title": "The Hork-Bajir Chronicles",
+          "document_id": "1729e36fd7d08cf600450b4ff4f1637a215471ed7d3030e83ac251a01110730a",
+          "sentence_id": 1,
+          "evidence": " With respect to continuity within the series, it takes place before book #23, \"The Pretender\", although the events told in the story occur between the time of \"The Ellimist Chronicles\" and \"The Andalite Chronicles\"."
+        },
+        {
+          "title": "The Hork-Bajir Chronicles",
+          "document_id": "1729e36fd7d08cf600450b4ff4f1637a215471ed7d3030e83ac251a01110730a",
+          "sentence_id": 2,
+          "evidence": " The book is introduced by Tobias, who flies to the valley of the free Hork-Bajir, where Jara Hamee tells him the story of how the Yeerks enslaved the Hork-Bajir, and how Aldrea, an Andalite, and her companion, Dak Hamee, a Hork-Bajir, tried to save their world from the invasion."
+        },
+        {
+          "title": "Animorphs",
+          "document_id": "c302bfa62a36f55ba34f7e8ea90d3e14e8c73748e68f5cb20236c2e52949a53e",
+          "sentence_id": 0,
+          "evidence": "Animorphs is a science fantasy series of young adult books written by Katherine Applegate and her husband Michael Grant, writing together under the name K. A. Applegate, and published by Scholastic."
+        },
+        {
+          "title": "Animorphs",
+          "document_id": "c302bfa62a36f55ba34f7e8ea90d3e14e8c73748e68f5cb20236c2e52949a53e",
+          "sentence_id": 1,
+          "evidence": " It is told in first person, with all six main characters taking turns narrating the books through their own perspectives."
+        }
+      ],
+      "matched_facts": 0,
+      "total_facts": 5,
+      "hits": [
+        {
+          "rank": 1,
+          "title": "First North Americans",
+          "document_id": "7e1e4739e558c4cdf88aef521a67cf340067c1c65f4eb77076488ef83e51faa8",
+          "sentence_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cosine_distance": 0.4523402452468872,
+          "matched_sentence_ids": [],
+          "text": "First North Americans\nFirst North Americans are a series of historical fiction novels published by Tor and written by husband and wife co-authors W. Michael Gear & Kathleen O'Neal Gear. The series, which began with 1990's \"People of the Wolf\", explores various civilizations and cultures in prehistoric North America. It is comparable to Jean M. Auel's \"Earth's Children\" series, set in prehistoric Europe, but each of its books focuses on a different time period, location, and set of characters. The first four novels form a coherent, more or less linear narrative, from the initial migration of Siberian peoples into what is now Canada and Alaska (People of the Wolf) through the florescence of the Mississippian semi-urban mound-building culture, considered the \"high-water mark\" of North American pre-Columbian civilization, around 1000 AD. The remaining novels cover a wide variety of times and settings, in no particular order, ranging from tropical Florida in the 6th millennium BC to the Chaco Empire of the Southwest in the"
+        },
+        {
+          "rank": 2,
+          "title": "The Spiderwick Chronicles",
+          "document_id": "be58b1e592686996885b65346f3d28cf2a2b9a420f2f67b50ae1a6535b3cfac4",
+          "sentence_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cosine_distance": 0.5156657695770264,
+          "matched_sentence_ids": [],
+          "text": "The Spiderwick Chronicles\nThe Spiderwick Chronicles is a series of children's books by Tony DiTerlizzi and Holly Black. They chronicle the adventures of the Grace children, twins Simon and Jared and their older sister Mallory, after they move into the Spiderwick Estate and discover a world of fairies that they never knew existed.The first book, \"The Field Guide\", was published in 2003 and then followed by \"The Seeing Stone \"(2003), \"Lucinda's Secret \"(2003), \"The Ironwood Tree \"(2004), and \"The Wrath of Mulgarath \"(2004). Several companion books have been published including \"Arthur Spiderwick's Field Guide to the Fantastical World Around You \"(2005), \"Notebook for Fantastical Observations \"(2005), and \"Care and Feeding of Sprites\" (2006). A second series, entitled \"Beyond the Spiderwick Chronicles \"includes \"The Nixie's Song\" (2007), \"A Giant Problem\" (2008), and \"The Wyrm King (\"2009). A feature film adaptation, also titled \"The Spiderwick Chronicles\", was produced by Nickelodeon Movies and premiered on February 14, 2008; an accompanying video game was released in early"
+        },
+        {
+          "rank": 3,
+          "title": "Multiverse: Exploring Poul Anderson's Worlds",
+          "document_id": "52679feedeaf37b22a745e90ea63822bec39d354384f20989e6aaea7a8be36d9",
+          "sentence_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cosine_distance": 0.5270465612411499,
+          "matched_sentence_ids": [],
+          "text": "Multiverse: Exploring Poul Anderson's Worlds\nMultiverse: Exploring Poul Anderson's Worlds is a gedenkschrift honoring science fiction and fantasy author Poul Anderson, in the form of an anthology of short stories and tributes edited by Greg Bear and Gardner Dozois. The book also includes cover art and interior illustrations by Bob Eggleton. It was first published in hardcover in May 2014 by Subterranean Press, with simultaneous paperback and ebook editions issued in June 2015 by Baen Books. All but one of the pieces are original to the anthology; the remaining one, Tad Williams's \"Three Lilies and Three Leopards (And a Participation Ribbon in Science)\", was originally published in the Winter 2012 issue of the ejournal \"Subterreanean Online\"."
+        },
+        {
+          "rank": 4,
+          "title": "Imaginary Worlds: The Art of Fantasy",
+          "document_id": "9fb270147a7e196644af20bd483f70eb8d9930292245713431480b6c81fb2327",
+          "sentence_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cosine_distance": 0.5390709042549133,
+          "matched_sentence_ids": [],
+          "text": "Imaginary Worlds: The Art of Fantasy\nImaginary Worlds: the Art of Fantasy is a study of the modern literary fantasy genre written by Lin Carter. It was first published in paperback by Ballantine Books in June, 1973 as the fifty-eighth volume of its \"Ballantine Adult Fantasy series\"; it was the only nonfiction entry in the series. The book was among the earliest full-length critical works devoted to fantasy writers and the history of fantasy. It was the third of three such studies by Carter, being preceded by \"\" (1969) and \"\" (1972). These works, together with his editorial guidance of the \"Ballantine Adult Fantasy series\", established Carter as an authority on the genre."
+        },
+        {
+          "rank": 5,
+          "title": "Janny Wurts",
+          "document_id": "e3ace4e43fcee7a40e3d45008c6a594c1e636b01b4964bc56a57b7b2675a6983",
+          "sentence_ids": [
+            0,
+            1,
+            2
+          ],
+          "cosine_distance": 0.5441359281539917,
+          "matched_sentence_ids": [],
+          "text": "Janny Wurts\nJanny Wurts (born December 10, 1953) is an American fantasy novelist and illustrator. She has written several series, including the Wars of Light and Shadow, The Cycle of Fire trilogy, several stand-alone novels, a short story collection and the internationally best selling Empire Trilogy that she co-authored with Raymond E. Feist. She often illustrates her own work."
+        }
+      ],
+      "top_20_matches": [],
+      "hybrid_top_5": {
+        "matched_facts": 0,
+        "total_facts": 5,
+        "hits": [
+          {
+            "rank": 1,
+            "title": "Imaginary Worlds: The Art of Fantasy",
+            "document_id": "9fb270147a7e196644af20bd483f70eb8d9930292245713431480b6c81fb2327",
+            "sentence_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "matched_sentence_ids": [],
+            "text": "Imaginary Worlds: The Art of Fantasy\nImaginary Worlds: the Art of Fantasy is a study of the modern literary fantasy genre written by Lin Carter. It was first published in paperback by Ballantine Books in June, 1973 as the fifty-eighth volume of its \"Ballantine Adult Fantasy series\"; it was the only nonfiction entry in the series. The book was among the earliest full-length critical works devoted to fantasy writers and the history of fantasy. It was the third of three such studies by Carter, being preceded by \"\" (1969) and \"\" (1972). These works, together with his editorial guidance of the \"Ballantine Adult Fantasy series\", established Carter as an authority on the genre.",
+            "dense_rank": 4,
+            "lexical_rank": 5
+          },
+          {
+            "rank": 2,
+            "title": "Isaac Asimov's Magical Worlds of Fantasy",
+            "document_id": "1a29b71dde3f7a41bfed2e671ccbca07439b35abc0409f568fd92bc4c601a119",
+            "sentence_ids": [
+              0,
+              1,
+              2
+            ],
+            "matched_sentence_ids": [],
+            "text": "Isaac Asimov's Magical Worlds of Fantasy\nIsaac Asimov's Magical Worlds of Fantasy is a series of twelve themed paperback fantasy and science fiction anthologies edited by Isaac Asimov, Martin H. Greenberg and Charles G. Waugh, a companion set to the ten volume \"Isaac Asimov's Wonderful Worlds of Science Fiction\", produced by the same editors. It was published by Signet/New American Library from 1983 to 1991. Volumes 1 and 2 were also issued in hardcover in an omnibus collection titled \"Isaac Asimov's Magical Worlds of Fantasy: Witches & Wizards\".",
+            "dense_rank": 11,
+            "lexical_rank": 2
+          },
+          {
+            "rank": 3,
+            "title": "Earthman's Burden",
+            "document_id": "b6759eab2c23b351000ae1768153537d87e30b6c2cf8f9cc42b765971020402e",
+            "sentence_ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matched_sentence_ids": [],
+            "text": "Earthman's Burden\nEarthman's Burden is a collection of science fiction and fantasy stories by Poul Anderson and Gordon Dickson. It was first published by Gnome Press in 1957. The story \"Don Jones\" was original to this collection. The other stories originally appeared in the magazines \"Other Worlds\", \"Universe\" and \"Fantasy and Science Fiction\".",
+            "dense_rank": 9,
+            "lexical_rank": 10
+          },
+          {
+            "rank": 4,
+            "title": "Victoria Hanley",
+            "document_id": "a4350f3da06c1f7737599ec5e2ebc98097924a4a7c9759c8d97512f2f774e4d3",
+            "sentence_ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matched_sentence_ids": [],
+            "text": "Victoria Hanley\nVictoria Hanley is an American young adult fantasy novelist. Her first three books, \"The Seer And The Sword\", \"The Healer's Keep\" and \"The Light Of The Oracle\" are companion books to one another. Her newest book (released March 2012) is the sequel of a series, called \"Indigo Magic\", published by Egmont USA. She's also published two non-fiction books through Cotton Wood Press; called \"Seize the Story: A Handbook For Teens Who Like To Write\", and \"Wild Ink: A Grownups Guide To Writing Fiction For Teens\".",
+            "dense_rank": 7,
+            "lexical_rank": 14
+          },
+          {
+            "rank": 5,
+            "title": "Time Quintet",
+            "document_id": "37e174dfbf7d0dce6a8426f41bca572b422aee178792f5309bccac3291fb996e",
+            "sentence_ids": [
+              0
+            ],
+            "matched_sentence_ids": [],
+            "text": "Time Quintet\nThe Time Quintet is a fantasy/science fiction series of five young adult novels written by Madeleine L'Engle.",
+            "dense_rank": 20,
+            "lexical_rank": 15
+          }
+        ]
+      }
+    }
+  ],
+  "additional_check_top_k": 20
+}

@@ -1,0 +1,7 @@
+ragas==0.3.9
+langchain==0.3.27
+langchain-community==0.3.31
+langchain-ollama==0.3.10
+langchain-openai==0.3.35
+chromadb==1.5.9
+tokenizers==0.23.3

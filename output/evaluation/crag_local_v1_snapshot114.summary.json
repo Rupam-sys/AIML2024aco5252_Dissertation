@@ -1,0 +1,21 @@
+{
+  "system_name": "crag_local_v1",
+  "expected_questions": 7405,
+  "missing_questions": 7290,
+  "inputs": [
+    "output/evaluation/crag_local_v1_full.jsonl",
+    "output/evaluation/crag_local_v1_resume.jsonl"
+  ],
+  "questions_recorded": 115,
+  "successful": 115,
+  "errors": 0,
+  "excluded_supporting_facts": 0,
+  "mean_exact_match": 0.24347826086956523,
+  "mean_f1": 0.3005840536275319,
+  "mean_supporting_fact_recall": 0.3144927536231884,
+  "mean_generation_seconds": 4.674321216626255,
+  "mean_retrieval_seconds": 16.457487661535243,
+  "mean_prompt_tokens": 1149.9217391304348,
+  "mean_completion_tokens": 40.81739130434783,
+  "mean_total_tokens": 1190.7391304347825
+}

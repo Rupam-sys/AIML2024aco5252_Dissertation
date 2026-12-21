@@ -1,0 +1,21 @@
+{
+  "expected_questions": 7405,
+  "missing_or_failed": 7145,
+  "inputs": [
+    "output/evaluation/baseline_100.jsonl",
+    "output/evaluation/baseline_remaining.jsonl",
+    "output/evaluation/baseline_resume.jsonl"
+  ],
+  "questions_recorded": 260,
+  "successful": 260,
+  "errors": 0,
+  "mean_exact_match": 0.16923076923076924,
+  "mean_f1": 0.24543466505004966,
+  "mean_supporting_fact_recall": 0.6005769230769231,
+  "mean_generation_seconds": 4.248988537639917,
+  "mean_retrieval_seconds": 0.8383034620272856,
+  "mean_prompt_tokens": 686.6423076923077,
+  "mean_completion_tokens": 5.861538461538461,
+  "mean_total_tokens": 692.5038461538461,
+  "excluded_supporting_facts": 0
+}
