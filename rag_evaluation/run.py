@@ -24,13 +24,15 @@ def evaluate(label, system, system_name):
            "gold_answer": label["answer"], "answer": None, "retrieved_passages": [],
            "exact_match": None, "f1": None, "supporting_fact_recall": None,
            "generation_seconds": None, "retrieval_seconds": None, "prompt_tokens": None,
-           "completion_tokens": None, "total_tokens": None, "correction": None, "error": None}
+           "completion_tokens": None, "total_tokens": None, "correction": None,
+           "verification": None, "verification_seconds": None, "error": None}
     try:
         result = system(label["question"])
         if result.get("error"):
             raise RuntimeError(str(result["error"]))
         for key in ("answer", "retrieved_passages", "generation_seconds", "retrieval_seconds",
-                    "prompt_tokens", "completion_tokens", "total_tokens", "correction"):
+                    "prompt_tokens", "completion_tokens", "total_tokens", "correction",
+                    "verification", "verification_seconds"):
             if key in result:
                 row[key] = result[key]
         if not isinstance(row["answer"], str):
@@ -41,6 +43,25 @@ def evaluate(label, system, system_name):
         row.update(supporting_fact_recall=recall, matched_supporting_facts=matched,
                    total_supporting_facts=total, excluded_supporting_facts=len(label["supporting_facts"]) - total)
         row["exact_match"], row["f1"] = answer_scores(row["answer"], label["answer"])
+        trace = row["correction"]
+        if isinstance(trace, dict) and trace.get("policy") == "linear_thompson":
+            if "reward_weights" in trace:
+                from rag_bandit.reward import calculate_reward
+                row["reward_breakdown"] = calculate_reward(
+                    trace["initial_answer"], row["answer"], trace["initial_passages"],
+                    row["retrieved_passages"], label, trace["action"],
+                    trace["cost_units"], trace["reward_weights"])
+                row["reward"] = row["reward_breakdown"]["reward"]
+                row["evidence_gain"] = row["reward_breakdown"]["delta_evidence_recall"]
+            _, initial_f1 = answer_scores(trace["initial_answer"], label["answer"])
+            row["initial_f1"] = initial_f1
+            row["f1_gain"] = row["f1"] - initial_f1
+            row["action_seconds"] = trace["action_seconds"]
+            row["correction_applied"] = float(trace["action"] != "accept")
+            row["correction_improved"] = float(trace["action"] != "accept" and row["f1_gain"] > 0)
+            row["correction_harmed"] = float(trace["action"] != "accept" and row["f1_gain"] < 0)
+            row["corrected_initially_exact"] = float(
+                trace["action"] != "accept" and answer_scores(trace["initial_answer"], label["answer"])[0] == 1)
     except Exception as error:
         row["error"] = f"{type(error).__name__}: {error}"
     row["pipeline_seconds"] = time.perf_counter() - started

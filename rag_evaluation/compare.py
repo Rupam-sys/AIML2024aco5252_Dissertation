@@ -42,7 +42,9 @@ def compare(outputs, ragas):
                 for s in systems}
     report = {"systems": systems, "coverage": coverage, "common_successful_questions": len(common), "metrics": {}}
     for metric in ("exact_match", "f1", "supporting_fact_recall", "generation_seconds",
-                   "retrieval_seconds", "total_tokens"):
+                   "retrieval_seconds", "verification_seconds", "action_seconds", "pipeline_seconds",
+                   "initial_f1", "f1_gain", "correction_applied", "correction_improved",
+                   "correction_harmed", "corrected_initially_exact", "reward", "evidence_gain", "total_tokens"):
         ids = {qid for qid in common if all(outputs[s, qid].get(metric) is not None for s in systems)}
         report["metrics"][metric] = {"questions": len(ids), "means": {
             s: sum(outputs[s, qid][metric] for qid in ids) / len(ids) if ids else None for s in systems}}

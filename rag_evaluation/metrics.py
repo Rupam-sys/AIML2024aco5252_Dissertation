@@ -42,12 +42,18 @@ def supporting_fact_recall(passages, facts):
 
 def summarize(rows):
     keys = ("exact_match", "f1", "supporting_fact_recall", "generation_seconds",
-            "retrieval_seconds", "prompt_tokens", "completion_tokens", "total_tokens")
+            "retrieval_seconds", "verification_seconds", "action_seconds", "initial_f1", "f1_gain",
+            "correction_applied", "correction_improved", "correction_harmed", "corrected_initially_exact",
+            "reward", "evidence_gain",
+            "prompt_tokens", "completion_tokens", "total_tokens")
     means = {}
     for key in keys:
         values = [r[key] for r in rows if r.get(key) is not None]
         means["mean_" + key] = sum(values) / len(values) if values else None
-    return {"questions_recorded": len(rows), "successful": sum(not r.get("error") for r in rows),
+    applied = sum(r.get("correction_applied", 0) for r in rows)
+    return {"correction_success_rate": sum(r.get("correction_improved", 0) for r in rows) / applied
+            if applied else None,
+            "questions_recorded": len(rows), "successful": sum(not r.get("error") for r in rows),
             "errors": sum(bool(r.get("error")) for r in rows),
             "excluded_supporting_facts": sum(r.get("excluded_supporting_facts", 0) for r in rows),
             **means}

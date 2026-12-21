@@ -1,5 +1,123 @@
 # Dissertation RAG evaluation
 
+## Contextual Thompson sampling and ablations
+
+The optional `rag_bandit` pipeline selects accept, retrieve more, reformulate or
+regenerate after the initial answer. A disjoint linear Gaussian Thompson
+policy samples one reward model per action using query, evidence and answer
+features. The configurations share the same feature layout and action set.
+
+| Configuration | Adversarial reviewer | Verifier |
+| --- | --- | --- |
+| `configs/bandit_only.json` | Off | Off |
+| `configs/bandit_adversarial.json` | On | Off |
+| `configs/bandit_full.json` | On | On |
+
+Train each policy on the same labelled training questions. Only the selected
+action receives a reward. The reward is
+
+```text
+R = alpha * (F1_final - F1_initial)
+  + beta * (evidence_recall_final - evidence_recall_initial)
+  - lambda * action_cost_units
+  - gamma * harm
+```
+
+Evidence recall uses the HotpotQA supporting document and sentence IDs.
+`harm` is 1 when a corrective action changes an initially exact answer into
+an incorrect one. If no valid supporting facts are available, the evidence
+term is omitted and the recall values are null. The default weights are
+`alpha=1.0`, `beta=0.3`, `lambda=0.05` and `gamma=0.2`. Adjust them under
+`reward_weights` in each configuration using development data. Action cost
+units approximate extra work and are separate from measured wall time and
+token usage. The training log records the chosen action, sampled scores and
+reward breakdown. Evaluation records the same breakdown after the decision.
+Evaluation
+loads a frozen policy and never uses gold answers to choose actions.
+
+Policies trained with the previous reward are incompatible. Train new
+policies with fresh output filenames or move the old policy and log files
+before running the commands below.
+
+For a quick pilot with the available validation labels, use the first 100
+questions for training and evaluate from offset 100. For final experiments,
+prefer a separate training split and an untouched evaluation split. The
+adapter rejects questions whose normalized text appears in the policy's
+training set. Use new output paths for each run.
+
+```powershell
+foreach ($name in @("bandit_only", "bandit_adversarial", "bandit_full")) {
+  python -m rag_bandit.train `
+    --labels data/benchmarks/hotpotqa/validation_gold.jsonl `
+    --config "configs/$name.json" --policy "output/policies/$name.json" `
+    --log "output/policies/$name.training.jsonl" --limit 100 --seed 42
+  if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
+After training, run the same held-out questions for each configuration
+
+```powershell
+foreach ($name in @("bandit_only", "bandit_adversarial", "bandit_full")) {
+  python -m rag_evaluation.run `
+    --system rag_bandit.adapter:create --system-name $name `
+    --config "configs/$name.json" --offset 100 --limit 100 `
+    --output "output/evaluation/$name.jsonl"
+  if ($LASTEXITCODE -ne 0) { break }
+}
+```
+
+Use the same offset and limit for Naive RAG and the CRAG-inspired baseline.
+The shared runner records initial and final answers, selected actions, review
+signals, F1 gain, correction outcomes, timings and token usage. The summary's
+correction success rate is the fraction of applied corrections with positive
+F1 gain. `corrected_initially_exact` marks corrections to initially exact
+answers. The compare command pairs successful question IDs across systems.
+
+The policy seed controls posterior sampling. Ollama generation can still
+vary between runs. For stronger conclusions, repeat with multiple seeds,
+record model versions and inspect action coverage during training. The
+verifier can make mistakes and the same model is used for both review roles
+by default. The three configurations measure the incremental value of the
+review stages. A separate fixed-rule comparison can isolate the value of
+learning the action policy.
+
+## Adversarial review and evidence verification
+
+The optional `rag_verification` pipeline runs after initial answer generation.
+The reviewer proposes contradictions, missing support, irrelevant evidence or
+ambiguities. The verifier checks the answer against the retrieved passages and
+adjudicates each proposed finding. It can dismiss objections or mark them
+unresolved. Supported and contradicted verdicts require a verbatim passage
+quote with a valid source ID. The quote check confirms provenance only.
+The model's judgment can still be wrong.
+
+The pipeline returns findings, a verdict, confirmed issue count, elapsed time
+and token usage. It does not change the answer or choose a corrective action.
+The planned contextual Thompson sampling policy can consume these signals in a
+later stage. No gold answers or supporting-fact labels are sent to the agents.
+Both agents use the same local model by default. Separate calls do not guarantee
+independent errors. Set `reviewer_model` and `verifier_model` in the configuration
+to use different installed models.
+
+With the HotpotQA index and Ollama running, evaluate a small sample using
+PowerShell
+
+```powershell
+python -m rag_evaluation.run `
+  --system rag_verification.adapter:create `
+  --system-name verified_v1 --config configs/verification_local.json `
+  --limit 10 --output output/evaluation/verified_v1_sample10.jsonl
+```
+
+The evaluation records the review under `verification` and reports
+`verification_seconds` separately. Token totals include both agents when
+Ollama provides usage counts. Invalid structured responses or untraceable
+quotes produce an evaluation error. Use a fresh output filename for each run.
+Compare the same question IDs with Naive RAG to assess review cost. Answer
+quality should be unchanged in principle because this stage only reviews the
+initial answer. Evaluate correction gains once the policy is integrated.
+
 ## Optional Corrective RAG layer
 
 The existing Naive RAG remains available unchanged when correction is off.

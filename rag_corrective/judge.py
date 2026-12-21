@@ -17,9 +17,9 @@ class CorrectiveJudge:
         self.completion_tokens = 0
         self.usage_complete = True
 
-    def _call(self, instruction, payload, schema):
+    def _call(self, instruction, payload, schema, *, num_predict=512):
         body = {"model": self.model, "stream": False, "format": schema,
-                "options": {"temperature": 0, "num_predict": 512, "num_ctx": 8192},
+                "options": {"temperature": 0, "num_predict": num_predict, "num_ctx": 8192},
                 "messages": [{"role": "system", "content": instruction},
                              {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
         request = Request(self.base_url + "/api/chat", data=json.dumps(body).encode(),
