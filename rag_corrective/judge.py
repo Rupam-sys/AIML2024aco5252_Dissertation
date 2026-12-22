@@ -24,6 +24,7 @@ class CorrectiveJudge:
                              {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
         request = Request(self.base_url + "/api/chat", data=json.dumps(body).encode(),
                           headers={"Content-Type": "application/json"}, method="POST")
+        usage_recorded = False
         try:
             with urlopen(request, timeout=self.timeout) as response:
                 result = json.load(response)
@@ -31,6 +32,7 @@ class CorrectiveJudge:
             if isinstance(prompt, int) and isinstance(completion, int):
                 self.prompt_tokens += prompt
                 self.completion_tokens += completion
+                usage_recorded = True
             else:
                 self.usage_complete = False
             content = json.loads(result["message"]["content"])
@@ -38,7 +40,8 @@ class CorrectiveJudge:
                 raise ValueError("Expected a JSON object")
             return content
         except (HTTPError, URLError, ValueError, KeyError, TypeError, OSError) as error:
-            self.usage_complete = False
+            if not usage_recorded:
+                self.usage_complete = False
             raise RuntimeError(f"Corrective model call failed: {error}") from error
 
     def score(self, question, hits):

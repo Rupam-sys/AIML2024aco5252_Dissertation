@@ -1,0 +1,17 @@
+{
+  "persist_dir": "data/chroma_policy_experiment",
+  "mode": "dense",
+  "top_k": 5,
+  "model": "llama3.2:3b",
+  "adversarial_enabled": true,
+  "verifier_enabled": true,
+  "reward_weights": {
+    "alpha": 1.0,
+    "beta": 0.3,
+    "lambda": 0.05,
+    "gamma": 0.2
+  },
+  "timeout": 600,
+  "seed": 42,
+  "policy_path": "output/policies/bandit_full.json"
+}

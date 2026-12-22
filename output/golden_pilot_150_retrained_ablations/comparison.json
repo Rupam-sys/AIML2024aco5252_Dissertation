@@ -1,0 +1,200 @@
+{
+  "systems": [
+    "bandit_adversarial",
+    "bandit_only",
+    "crag",
+    "naive_rag"
+  ],
+  "coverage": {
+    "bandit_adversarial": {
+      "successful": 150,
+      "failed": 0
+    },
+    "bandit_only": {
+      "successful": 150,
+      "failed": 0
+    },
+    "crag": {
+      "successful": 150,
+      "failed": 0
+    },
+    "naive_rag": {
+      "successful": 150,
+      "failed": 0
+    }
+  },
+  "common_successful_questions": 150,
+  "metrics": {
+    "exact_match": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 0.12,
+        "bandit_only": 0.18,
+        "crag": 0.15333333333333332,
+        "naive_rag": 0.14
+      }
+    },
+    "f1": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 0.19947674547674546,
+        "bandit_only": 0.2543531207354737,
+        "crag": 0.21781481481481482,
+        "naive_rag": 0.21506292400410046
+      }
+    },
+    "supporting_fact_recall": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 0.5804444444444444,
+        "bandit_only": 0.5604444444444444,
+        "crag": 0.2771111111111111,
+        "naive_rag": 0.5804444444444444
+      }
+    },
+    "generation_seconds": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 5.988158340506876,
+        "bandit_only": 4.483355744755827,
+        "crag": 2.2730847108426193,
+        "naive_rag": 2.8049633814332386
+      }
+    },
+    "retrieval_seconds": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 1.255748871609879,
+        "bandit_only": 1.0261386352575694,
+        "crag": 6.576871790591007,
+        "naive_rag": 0.6515328702315067
+      }
+    },
+    "verification_seconds": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "action_seconds": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "pipeline_seconds": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 7.250762188065176,
+        "bandit_only": 5.5137273163767535,
+        "crag": 8.851259024466078,
+        "naive_rag": 3.457671156125143
+      }
+    },
+    "initial_f1": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "f1_gain": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "correction_applied": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "correction_improved": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "correction_harmed": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "corrected_initially_exact": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "reward": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "evidence_gain": {
+      "questions": 0,
+      "means": {
+        "bandit_adversarial": null,
+        "bandit_only": null,
+        "crag": null,
+        "naive_rag": null
+      }
+    },
+    "total_tokens": {
+      "questions": 150,
+      "means": {
+        "bandit_adversarial": 708.4333333333333,
+        "bandit_only": 598.5866666666667,
+        "crag": 1210.9333333333334,
+        "naive_rag": 714.3933333333333
+      }
+    }
+  },
+  "notes": [
+    "All four systems use the same 150 validation questions (offsets 100\u2013249).",
+    "Naive RAG and CRAG generations are reused unchanged from the original pilot.",
+    "The two Bandit ablations use the newly trained and tuned frozen policies.",
+    "The full verifier-guided method is not included.",
+    "RAGAS was deferred by request and has not been scored for the retrained ablations."
+  ],
+  "ragas_coverage": {},
+  "routes": {
+    "bandit_only": {
+      "short": 45,
+      "standard": 105
+    },
+    "bandit_adversarial": {
+      "standard": 147,
+      "short": 3
+    }
+  }
+}

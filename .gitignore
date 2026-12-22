@@ -229,3 +229,17 @@ data/benchmarks/hotpotqa/
 
 # Locally generated HotpotQA vector index
 data/chroma_hotpotqa/
+
+# Local experiment indexes and downloaded policy splits
+data/chroma_policy_experiment/
+data/benchmarks/hotpotqa/policy_splits/
+
+# Local policy study outputs
+output/policy_study/
+data/chroma_policy_train_staging/
+
+# Local token-aware study results
+output/token_bandit_study/
+
+# Token-aware ablation outputs
+output/token_ablation_study/

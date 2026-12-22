@@ -48,6 +48,7 @@ class ThompsonPolicy:
         self.reward_sum = {a: np.zeros(d) for a in ACTIONS}
         self.counts = {a: 0 for a in ACTIONS}
         self.training_hashes = set()
+        self.development_hashes = set()
 
     def select(self, x):
         scores = {}
@@ -71,7 +72,8 @@ class ThompsonPolicy:
                 "prior": self.prior, "noise": self.noise, "settings": settings,
                 "precision": {a: v.tolist() for a, v in self.precision.items()},
                 "reward_sum": {a: v.tolist() for a, v in self.reward_sum.items()},
-                "counts": self.counts, "training_hashes": sorted(self.training_hashes)}
+                "counts": self.counts, "training_hashes": sorted(self.training_hashes),
+                "development_hashes": sorted(self.development_hashes)}
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x", encoding="utf-8") as out:
@@ -91,4 +93,5 @@ class ThompsonPolicy:
                 raise ValueError("Invalid policy dimensions")
             policy.counts[action] = int(data["counts"][action])
         policy.training_hashes = set(data["training_hashes"])
+        policy.development_hashes = set(data.get("development_hashes", []))
         return policy, data["settings"]

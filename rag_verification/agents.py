@@ -1,5 +1,7 @@
 """Adversarial review and independent evidence verification via local Ollama."""
 
+import json
+
 from rag_corrective.judge import CorrectiveJudge
 
 
@@ -139,13 +141,32 @@ class ReviewPipeline:
                                             (self.verifier, verifier_enabled)) if enabled)
         before = [(a.prompt_tokens, a.completion_tokens) for a in agents]
         evidence = evidence_payload(hits)
-        findings = self.reviewer.review(question, answer, evidence) if adversarial_enabled else []
-        verdict = self.verifier.verify(question, answer, evidence, findings) if verifier_enabled else None
+        errors = []
+
+        def validated_call(stage, call, fallback):
+            for attempt in range(2):
+                try:
+                    return call()
+                except RuntimeError as exc:
+                    # Service outages must stop the run. Invalid model outputs can
+                    # safely be represented as unresolved/uncertain judgments.
+                    if (str(exc).startswith("Corrective model call failed:")
+                            and not isinstance(exc.__cause__, (json.JSONDecodeError, KeyError, TypeError, ValueError))):
+                        raise
+                    errors.append({"stage": stage, "attempt": attempt + 1, "error": str(exc)})
+            return fallback
+
+        findings = validated_call("adversarial", lambda: self.reviewer.review(question, answer, evidence), []) if adversarial_enabled else []
+        unresolved = {"status": "uncertain", "reason": "Verifier output failed validation.",
+                      "citations": [], "findings": [
+                          {"index": i, "disposition": "unresolved", "reason": "Verifier output failed validation."}
+                          for i in range(len(findings))]}
+        verdict = validated_call("verifier", lambda: self.verifier.verify(question, answer, evidence, findings), unresolved) if verifier_enabled else None
         complete = all(a.usage_complete for a in agents)
         usage = {
             "prompt_tokens": sum(a.prompt_tokens - p for a, (p, _) in zip(agents, before)) if complete else None,
             "completion_tokens": sum(a.completion_tokens - c for a, (_, c) in zip(agents, before)) if complete else None,
         }
-        return {"findings": findings, "verdict": verdict,
+        return {"findings": findings, "verdict": verdict, "errors": errors,
                 "confirmed_issue_count": sum(d["disposition"] == "confirmed" for d in verdict["findings"]) if verdict else 0,
                 "seconds": time.perf_counter() - started, "usage": usage}

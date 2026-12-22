@@ -1,0 +1,8 @@
+{
+  "persist_dir": "data/chroma_policy_experiment",
+  "mode": "dense",
+  "top_k": 5,
+  "model": "llama3.2:3b",
+  "timeout": 300,
+  "short_k": 2
+}

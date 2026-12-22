@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#526479"/></marker>
+</defs>
+<rect width="1600" height="1260" fill="#f4f7fb"/>
+<text x="60" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" fill="#142b45" text-anchor="start">Token-aware contextual RAG</text>
+<text x="60" y="94" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#526479" text-anchor="start">Current ablations  •  Pre-generation routing with conditional adversarial review</text>
+<text x="60" y="135" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#426487" text-anchor="start">INFERENCE</text>
+<rect x="320" y="216.5" width="60" height="3" fill="#526479"/>
+<path d="M380 218 L368 212 L368 224 Z" fill="#526479"/>
+<rect x="710" y="216.5" width="60" height="3" fill="#526479"/>
+<path d="M770 218 L758 212 L758 224 Z" fill="#526479"/>
+<rect x="1100" y="216.5" width="60" height="3" fill="#526479"/>
+<path d="M1160 218 L1148 212 L1148 224 Z" fill="#526479"/>
+<rect x="1358.5" y="278" width="3" height="42" fill="#526479"/>
+<rect x="280" y="318.5" width="1080" height="3" fill="#526479"/>
+<rect x="278.5" y="320" width="3" height="42" fill="#526479"/>
+<path d="M280 362 L286 350 L274 350 Z" fill="#526479"/>
+<rect x="788.5" y="320" width="3" height="42" fill="#526479"/>
+<path d="M790 362 L796 350 L784 350 Z" fill="#526479"/>
+<rect x="1308.5" y="320" width="3" height="42" fill="#526479"/>
+<path d="M1310 362 L1316 350 L1304 350 Z" fill="#526479"/>
+<rect x="278.5" y="468" width="3" height="397" fill="#526479"/>
+<rect x="788.5" y="468" width="3" height="397" fill="#526479"/>
+<rect x="1308.5" y="468" width="3" height="34" fill="#526479"/>
+<path d="M1310 502 L1316 490 L1304 490 Z" fill="#526479"/>
+<rect x="1308.5" y="590" width="3" height="32" fill="#526479"/>
+<path d="M1310 622 L1316 610 L1304 610 Z" fill="#526479"/>
+<rect x="1308.5" y="708" width="3" height="44" fill="#526479"/>
+<path d="M1310 752 L1316 740 L1304 740 Z" fill="#526479"/>
+<rect x="1460" y="663.5" width="90" height="3" fill="#526479"/>
+<rect x="1548.5" y="665" width="3" height="215" fill="#526479"/>
+<rect x="1050" y="878.5" width="500" height="3" fill="#526479"/>
+<rect x="1048.5" y="880" width="3" height="73" fill="#526479"/>
+<rect x="1308.5" y="838" width="3" height="27" fill="#526479"/>
+<rect x="790" y="863.5" width="520" height="3" fill="#526479"/>
+<rect x="280" y="863.5" width="510" height="3" fill="#526479"/>
+<rect x="788.5" y="865" width="3" height="35" fill="#526479"/>
+<path d="M790 900 L796 888 L784 888 Z" fill="#526479"/>
+<rect x="60" y="158" width="260" height="120" rx="18" fill="#ffffff" stroke="#c7d4e2" stroke-width="2"/>
+<text x="190.0" y="195" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Question</text>
+<text x="190.0" y="226" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">User query</text>
+<rect x="380" y="158" width="330" height="120" rx="18" fill="#ffffff" stroke="#c7d4e2" stroke-width="2"/>
+<text x="545.0" y="195" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Dense retrieval</text>
+<text x="545.0" y="226" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Chroma · top 5 passages</text>
+<rect x="770" y="158" width="330" height="120" rx="18" fill="#ffffff" stroke="#c7d4e2" stroke-width="2"/>
+<text x="935.0" y="195" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Context features</text>
+<text x="935.0" y="226" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Question and retrieval scores</text>
+<rect x="1160" y="158" width="390" height="120" rx="18" fill="#dbeafe" stroke="#80a9e0" stroke-width="2"/>
+<text x="1355.0" y="195" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Contextual bandit</text>
+<text x="1355.0" y="226" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Linear Thompson sampling</text>
+<text x="60" y="345" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#426487" text-anchor="start">ROUTES</text>
+<rect x="70" y="362" width="420" height="106" rx="18" fill="#e3f4ed" stroke="#8bbda7" stroke-width="2"/>
+<text x="280.0" y="399" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Short</text>
+<text x="280.0" y="430" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Generate with top 2 passages</text>
+<rect x="580" y="362" width="420" height="106" rx="18" fill="#e3f4ed" stroke="#8bbda7" stroke-width="2"/>
+<text x="790.0" y="399" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Standard</text>
+<text x="790.0" y="430" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Generate with top 5 passages</text>
+<rect x="1080" y="362" width="460" height="106" rx="18" fill="#fff0d9" stroke="#d8a55d" stroke-width="2"/>
+<text x="1310.0" y="399" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Adversarial</text>
+<text x="1310.0" y="430" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Generate with top 5 passages</text>
+<rect x="1080" y="502" width="460" height="88" rx="18" fill="#fff0d9" stroke="#d8a55d" stroke-width="2"/>
+<text x="1310.0" y="539" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Adversarial review</text>
+<text x="1310.0" y="570" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Flag possible unsupported claims</text>
+<rect x="1160" y="622" width="300" height="86" rx="18" fill="#fff7e9" stroke="#d8a55d" stroke-width="2"/>
+<text x="1310" y="656" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Findings?</text>
+<text x="1310" y="685" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Conditional revision</text>
+<text x="1477" y="649" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#526479" text-anchor="start">No</text>
+<text x="1325" y="738" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#526479" text-anchor="start">Yes</text>
+<rect x="1080" y="752" width="460" height="86" rx="18" fill="#fff0d9" stroke="#d8a55d" stroke-width="2"/>
+<text x="1310.0" y="789" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Revise answer</text>
+<text x="1310.0" y="820" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Use previous answer and passages</text>
+<rect x="530" y="900" width="520" height="106" rx="18" fill="#dbeafe" stroke="#80a9e0" stroke-width="2"/>
+<text x="790.0" y="937" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="700" fill="#172b42" text-anchor="middle">Final answer</text>
+<text x="790.0" y="968" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="middle">Record route, tokens and latency</text>
+<text x="60" y="1025" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#426487" text-anchor="start">TRAINING AND EVALUATION</text>
+<rect x="60" y="1042" width="1480" height="170" rx="18" fill="#e8edf5" stroke="#c7d4e2" stroke-width="2"/>
+<rect x="530.5" y="1080" width="3" height="100" fill="#526479"/>
+<rect x="1020.5" y="1080" width="3" height="100" fill="#526479"/>
+<text x="85" y="1081" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#172b42" text-anchor="start">500 · Training</text>
+<text x="85" y="1115" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="start">Update bandit from gold-based rewards</text>
+<text x="85" y="1144" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="start">F1, evidence recall, token cost and harm</text>
+<text x="575" y="1081" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#172b42" text-anchor="start">200 · Development</text>
+<text x="575" y="1115" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="start">Tune cost weight and routing threshold</text>
+<text x="575" y="1144" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="start">Select settings under quality constraints</text>
+<text x="1065" y="1081" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#172b42" text-anchor="start">150 · Golden evaluation</text>
+<text x="1065" y="1115" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="start">Frozen policy · standard metrics</text>
+<text x="1065" y="1144" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#41566d" text-anchor="start">RAGAS on 50 questions per system</text>
+<text x="60" y="1240" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="400" fill="#526479" text-anchor="start">Only Bandit permits short and standard routes. Adversarial → Bandit also permits review. The verifier is reserved for the full method.</text>
+</svg>

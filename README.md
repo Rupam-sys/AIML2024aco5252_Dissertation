@@ -501,3 +501,64 @@ the scores. Record the judge model and settings for comparisons. See the
 The chunk size, overlap, embedding model, and document collection are initial
 baseline settings. We will record and evaluate changes to them rather than
 treating them as final dissertation decisions.
+
+## Bandit ablation study
+
+The three variants use the same 500 HotpotQA training questions and
+200 development questions from the official distractor training split.
+The first 500 of the shuffled 1,000-question training pool are used.
+The other 500 remain unused for training. The 7,405 validation questions are reserved for the later golden evaluation.
+The split generator excludes duplicate IDs and normalized questions across
+all three sets. The validation set has already been used for earlier pilots,
+so it is not a completely untouched test set.
+
+Prepare the samples and a separate shared experiment index. This index combines
+the existing validation corpus with the sampled training-split paragraphs.
+It exposes document text from the golden corpus to retrieval, but never uses
+golden answers or supporting-fact labels for policy training or tuning.
+The original index is preserved.
+
+```bash
+python -m rag_bandit.prepare_splits
+python -m rag_baseline.ingest --source-dir data/benchmarks/hotpotqa/policy_splits/documents --persist-dir data/chroma_policy_train_staging
+python -m rag_bandit.merge_index
+python -m rag_bandit.run_study
+```
+
+The collector records candidate outcomes for each action using shared initial
+answers and shared adversarial/verifier outputs. The three policies use only
+the features enabled for their variant. Training replays the action selected
+by each Thompson policy and updates it on that action's recorded reward.
+Development scores use frozen policies. A fixed objective selects one common
+reward-weight setting across the three variants. Alpha is fixed to 1 to
+identify the reward scale. The objective combines answer F1 gain, evidence
+recall gain, action cost units and harm. Cost units are a proxy for actual
+runtime. The tuner records all candidate scores and saves three policies and
+matching configurations in `output/policy_study/tuned/`.
+
+Collection resumes from completed rows if interrupted. The collector is
+expensive because it generates counterfactual actions and runs both agents.
+The study command does not run the golden evaluation. Evaluate the frozen
+policies later using the matching configurations and the same experiment index.
+Report per-system latency and token usage separately from collection costs.
+
+If a review agent returns an invalid structured judgment, the pipeline retries
+that agent once. Persistent invalid verifier judgments become `uncertain` with
+unresolved findings. Invalid reviewer output becomes an empty finding list.
+The review trace records these errors for failure analysis. Service outages
+stop collection so it can be resumed.
+
+The main study saves all three bandit policies, using the same selected
+reward weights for the comparison. Every candidate weight setting also saves
+a policy and configuration for each variant under `tuned/candidates/`.
+The tuning report identifies the best development candidate for each variant
+as well as the shared selection. Naive RAG and CRAG have no learned bandit
+policies. The final comparison includes five systems in total.
+
+The tuning output also writes `comparison_plan.json` and matching Naive RAG
+and CRAG configurations. The plan lists five systems for later evaluation on
+the same golden questions and shared index. The two bandit ablations are
+`bandit_only` and `bandit_adversarial`. The full method is `bandit_full`.
+All six weight candidates are retained for each bandit variant. The primary
+comparison uses the common selected weights, and the report lists each
+variant's individual development winner for optional secondary analysis.

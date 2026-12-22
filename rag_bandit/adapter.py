@@ -13,8 +13,8 @@ def create(config):
     environment = open_environment(config)
 
     def run(question):
-        if question_hash(question) in policy.training_hashes:
-            raise ValueError("Evaluation question overlaps policy training data.")
+        if question_hash(question) in policy.training_hashes | policy.development_hashes:
+            raise ValueError("Evaluation question overlaps policy training or development data.")
         state = environment.prepare(question)
         x = context_features(question, state.answer, state.hits, state.review)
         action, scores = policy.select(x)
